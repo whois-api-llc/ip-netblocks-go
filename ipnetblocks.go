@@ -146,6 +146,15 @@ func validateASN(asn int) (err error) {
 	return nil
 }
 
+// withMessage puts the error text of the answer into the error for its status.
+func withMessage(err error, message string) error {
+	if respErr, ok := err.(*ErrorResponse); ok {
+		respErr.Message = message
+	}
+
+	return err
+}
+
 // GetByIP returns parsed IP Netblocks API response by IP address.
 func (service ipNetblocksServiceOp) GetByIP(
 	ctx context.Context,
@@ -176,6 +185,10 @@ func (service ipNetblocksServiceOp) GetByIP(
 			Code:    ipNetblocksResp.Code,
 			Message: ipNetblocksResp.Message,
 		}
+	}
+
+	if respErr := checkResponse(resp.Response); respErr != nil {
+		return nil, resp, withMessage(respErr, ipNetblocksResp.IPNetblocksResponse.Error)
 	}
 
 	return &ipNetblocksResp.IPNetblocksResponse, resp, nil
@@ -215,6 +228,10 @@ func (service ipNetblocksServiceOp) GetByCIDR(
 		}
 	}
 
+	if respErr := checkResponse(resp.Response); respErr != nil {
+		return nil, resp, withMessage(respErr, ipNetblocksResp.IPNetblocksResponse.Error)
+	}
+
 	return &ipNetblocksResp.IPNetblocksResponse, resp, nil
 }
 
@@ -249,6 +266,10 @@ func (service ipNetblocksServiceOp) GetByASN(
 		}
 	}
 
+	if respErr := checkResponse(resp.Response); respErr != nil {
+		return nil, resp, withMessage(respErr, ipNetblocksResp.IPNetblocksResponse.Error)
+	}
+
 	return &ipNetblocksResp.IPNetblocksResponse, resp, nil
 }
 
@@ -281,6 +302,10 @@ func (service ipNetblocksServiceOp) GetByOrg(
 			Code:    ipNetblocksResp.Code,
 			Message: ipNetblocksResp.Message,
 		}
+	}
+
+	if respErr := checkResponse(resp.Response); respErr != nil {
+		return nil, resp, withMessage(respErr, ipNetblocksResp.IPNetblocksResponse.Error)
 	}
 
 	return &ipNetblocksResp.IPNetblocksResponse, resp, nil
