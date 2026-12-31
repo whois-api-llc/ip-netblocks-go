@@ -66,7 +66,7 @@ IP Netblocks API lets you get exhaustive information on the IP range that a give
 ```go
 
 // Make request to get all parsed IP netblocks (inetnums) by IP address
-ipNetblocksResp, resp, err := client.GetByIP(ctx, []byte{8,8,8,8})
+ipNetblocksResp, _, err := client.GetByIP(ctx, []byte{8,8,8,8})
 if err != nil {
     log.Fatal(err)
 }
